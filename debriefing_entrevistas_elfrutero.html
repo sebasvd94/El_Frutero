@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debriefing de Entrevistas — El Frutero</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #F5F4F0;
+    color: #1a1a18;
+    padding: 2.5rem 1.5rem 4rem;
+    line-height: 1.6;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  /* Header */
+  .header { margin-bottom: 2.5rem; border-bottom: 1px solid #dddbd4; padding-bottom: 1.5rem; }
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888780;
+    margin-bottom: 0.5rem;
+  }
+  .header h1 { font-size: 26px; font-weight: 600; color: #1a1a18; margin-bottom: 0.4rem; }
+  .header p { font-size: 14px; color: #5F5E5A; }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px;
+    background: #fff;
+    border: 1px solid #dddbd4;
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: #5F5E5A;
+  }
+  .meta-pill strong { color: #1a1a18; }
+
+  /* Section */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #888780;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #dddbd4;
+  }
+  .section-title { font-size: 20px; font-weight: 600; color: #1a1a18; margin-bottom: 0.2rem; }
+  .section-sub { font-size: 13px; color: #5F5E5A; margin-bottom: 1.5rem; }
+
+  /* Cluster Grid */
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 3rem;
+  }
+  .cluster-card {
+    background: #fff;
+    border: 1px solid #dddbd4;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cluster-header {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #dddbd4;
+  }
+  .cluster-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .cluster-title { font-size: 13px; font-weight: 600; color: #1a1a18; }
+  .cluster-body { padding: 10px 14px; display: flex; flex-direction: column; gap: 9px; }
+
+  .finding-card {
+    background: #F5F4F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .finding-top { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 5px; }
+  .badge-who {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .finding-text { font-size: 12px; color: #1a1a18; line-height: 1.55; }
+  .quote-line {
+    font-size: 11px;
+    color: #5F5E5A;
+    font-style: italic;
+    border-left: 2px solid #b4b2a9;
+    padding-left: 8px;
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+  .tension-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* Divider */
+  .divider { height: 1px; background: #dddbd4; margin: 2rem 0; }
+
+  /* PO Grid */
+  .po-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .po-grid { grid-template-columns: 1fr; } .cluster-grid { grid-template-columns: 1fr; } }
+
+  .po-column-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .po-item {
+    background: #fff;
+    border: 1px solid #dddbd4;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 13px;
+    margin-bottom: 9px;
+  }
+  .po-item:last-child { margin-bottom: 0; }
+  .po-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .po-text { font-size: 12px; color: #1a1a18; line-height: 1.6; }
+
+  /* Footer */
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #dddbd4;
+    font-size: 12px;
+    color: #888780;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <p class="header-tag">Consultoría de Estrategia de Marca · El Frutero</p>
+    <h1>Debriefing de Entrevistas — Staff Senior</h1>
+    <p>Mapa de hallazgos, pain points y oportunidades extraídos de la fase de diagnóstico interno.</p>
+    <div class="header-meta">
+      <span class="meta-pill"><strong>Entrevistados:</strong> Jerónimo, Pamela, Omar</span>
+      <span class="meta-pill"><strong>Fase:</strong> 3 — Inmersión Interna</span>
+      <span class="meta-pill"><strong>Objetivo:</strong> Validar viabilidad operativa y cultural del nuevo posicionamiento</span>
+    </div>
+  </div>
+
+  <!-- Sección 1 -->
+  <p class="section-label">Sección 1 — Mapa de hallazgos</p>
+  <h2 class="section-title">Hallazgos por cluster temático</h2>
+  <p class="section-sub">Cada hallazgo está atribuido a su fuente y acompañado de cita directa del raw. Las etiquetas marcan la naturaleza estratégica del finding.</p>
+
+  <div class="cluster-grid">
+
+    <!-- Negocio y Canales -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#E1F5EE;">
+          <span style="color:#0F6E56;">🏪</span>
+        </div>
+        <span class="cluster-title">Negocio y canales</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">Visión dividida en la cúpula: Jerónimo quiere dos frentes autónomos (B2B + Retail); Omar quiere priorizar B2B donde hay más margen y control.</span>
+          </div>
+          <p class="quote-line">"Omar quiere enfocarnos en el B2B, Jero ve dos empresas separadas."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">El B2B perdió el foco estratégico: la promesa de abastecimiento continuo se cumple solo 9 de 12 meses. Hay sobre-ventas y devoluciones.</span>
+          </div>
+          <p class="quote-line">"Se puede sostener 9 meses pero 3 meses vas a llegar al caos."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">En retail, la marca está en el top 10 de proveedores de supermercados peruanos. Llegaron a crecer 500% la categoría de congelados en Cencosud.</span>
+          </div>
+          <p class="quote-line">"Nosotros llegamos a crecer las categorías 300% 400%."</p>
+          <span class="tension-tag" style="background:#EAF3DE;color:#3B6D11;">↑ Activo estratégico</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">La maquila (tercerización del IQF) es la apuesta para escalar retail sin atar capacidad productiva propia. Quiere una marca autónoma que compre a cualquier proveedor.</span>
+          </div>
+          <p class="quote-line">"Quiero generar un ente autónomo que esté en la capacidad de salir del IQF."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operaciones -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#FAECE7;">
+          <span style="color:#993C1D;">⚙️</span>
+        </div>
+        <span class="cluster-title">Operaciones y cadena de suministro</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">El modelo de compra estacional (acumular fresa set-dic para vender todo el año) funcionó cuando eran pequeños. El crecimiento lo reventó: ya no alcanzan las proyecciones.</span>
+          </div>
+          <p class="quote-line">"Cuando creces, esta proyección queda chica. Te obliga a comprar a otros precios."</p>
+          <span class="tension-tag" style="background:#FCEBEB;color:#791F1F;">⚠ Riesgo estructural</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">No tienen trazabilidad de origen actualmente. La reconocen como un valor a construir, no como una realidad operativa hoy.</span>
+          </div>
+          <p class="quote-line">"Trazabilidad: no la tenemos actualmente, pero deberíamos alcanzarlo."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">La cadena de frío se rompe en el último tramo (tienda), no en fábrica. Los "bloques de hielo" en góndola son un problema del retailer, pero el daño reputacional lo absorbe la marca.</span>
+          </div>
+          <p class="quote-line">"El empaquetado es un proceso manual, va a pasar que encuentres cosas que no estén al 100%."</p>
+          <span class="tension-tag" style="background:#FCEBEB;color:#791F1F;">⚠ Promesa vs. realidad</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">El foco productivo futuro apunta a la pulpa para B2B. El IQF se terceriza para liberar capacidad y construir marca independiente del proceso.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cultura -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#FBEAF0;">
+          <span style="color:#993556;">👥</span>
+        </div>
+        <span class="cluster-title">Cultura y organización</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">El equipo actual está calibrado para la eficiencia y el número, no para construir valor de marca. La cultura es industrial, no de marketing.</span>
+          </div>
+          <p class="quote-line">"Cuando decimos que hay otros valores relevantes, el equipo actual no termina de entender eso."</p>
+          <span class="tension-tag" style="background:#FCEBEB;color:#791F1F;">⚠ Brecha de talento</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">Hay historias fuertes de compromiso con proveedores y consumidores. Esa cultura de responsabilidad es un activo de marca no comunicado.</span>
+          </div>
+          <p class="quote-line">"Cuando nos conocimos éramos el hambre y la necesidad. Nuestro crecimiento ha ayudado a que podamos ayudar a otros a crecer."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">Orson (gerencia financiera/asesor) aporta visión corporativa que frena la impulsividad. Es un estabilizador interno que aún no tiene peso formal en las decisiones de marca.</span>
+          </div>
+          <p class="quote-line">"Jerónimo tiene mucha impulsividad, hemos aprendido que no todo lo que soñamos lo podemos hacer."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">Las aprobaciones comerciales deben recaer en Pamela, pero hoy el proceso no es claro. Dos sedes con liderazgos distintos generan dinámicas paralelas.</span>
+          </div>
+          <p class="quote-line">"El tema de aprobaciones tiene que caer en Pamela. Omar es muy comercial."</p>
+          <span class="tension-tag" style="background:#FAEEDA;color:#633806;">! Governance pendiente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marca -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#E6F1FB;">
+          <span style="color:#185FA5;">📢</span>
+        </div>
+        <span class="cluster-title">Marca y comunicación</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">La marca existe como tal solo desde 2020 (retail). Antes era una operación industrial. La construcción de marca es nueva y aún empírica.</span>
+          </div>
+          <p class="quote-line">"Yo la considero como marca desde que entra al retail, desde el 2020."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">La barrera del congelado es mental, no de producto. Nunca se ha educado activamente al consumidor sobre la pulpa ni sobre los beneficios del IQF.</span>
+          </div>
+          <p class="quote-line">"Tenemos pulpas en góndola pero nunca le hemos dicho a la gente cómo usarla."</p>
+          <span class="tension-tag" style="background:#FAEEDA;color:#633806;">! Gap de educación</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">En góndolas de sectores B/C, el consumidor llega sin conocer la marca y las RRSS están "apagadas". El boca a boca fue clave en pandemia, pero no se sistematizó.</span>
+          </div>
+          <p class="quote-line">"La gente llega a la góndola y no sabe qué es el Frutero. Y van a redes sociales apagadas."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">El nombre "El Frutero" es el activo más valioso. La marca tiene potencial paraguas para nuevas líneas, pero necesita equipo de innovación que hoy no existe.</span>
+          </div>
+          <p class="quote-line">"El nombre para mí es lo más valioso que tenemos."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Innovación -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#EAF3DE;">
+          <span style="color:#3B6D11;">💡</span>
+        </div>
+        <span class="cluster-title">Innovación y portafolio</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">Desayuno es el momento de consumo más desarrollado y con mejores números. Almuerzo y tarde son territorios sin explorar con potencial real.</span>
+          </div>
+          <p class="quote-line">"Hemos cogido muy bien el momento de consumo de desayuno, los números dan."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">Aspira a entrar en ultra-conveniencia (Tambo tiene máquinas de smoothies). Lo ve como oportunidad de posicionamiento más que de volumen.</span>
+          </div>
+          <p class="quote-line">"Si tuviese el equipo evaluaría ese negocio, solamente por un tema de posicionamiento."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">Ideas en pipeline: batidos verdes, productos con proteína, mezclas funcionales. Sin embargo, no hay equipo de innovación ni proceso para desarrollarlos.</span>
+          </div>
+          <span class="tension-tag" style="background:#FAEEDA;color:#633806;">! Ideas sin estructura</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#E1F5EE;color:#085041;">Pamela</span>
+            <span class="finding-text">Casa Verde es la amenaza competitiva más real si entra a congelados. Los competidores "chinos" (marcas propias de supermercados) ya erosionan participación en precio.</span>
+          </div>
+          <p class="quote-line">"Si Casa Verde entra a congelados, es una amenaza real."</p>
+          <span class="tension-tag" style="background:#FCEBEB;color:#791F1F;">⚠ Amenaza competitiva</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Precio -->
+    <div class="cluster-card">
+      <div class="cluster-header">
+        <div class="cluster-icon" style="background:#FAEEDA;">
+          <span style="color:#633806;">💰</span>
+        </div>
+        <span class="cluster-title">Precio y propuesta de valor</span>
+      </div>
+      <div class="cluster-body">
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">El salto de S/8.99 a S/15.99 fue empírico, no estratégico. El precio está desanclado de una narrativa de valor construida. El segmento objetivo no debería mirar el precio, pero el mensaje no lo justifica.</span>
+          </div>
+          <p class="quote-line">"Eres más grande, se sincera el negocio y los costos empiezan a subir."</p>
+          <span class="tension-tag" style="background:#FCEBEB;color:#791F1F;">⚠ Precio sin narrativa</span>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">No quieren invertir en convertir al consumidor que reniega por precio. La apuesta es por el segmento A que ya valora la conveniencia y la calidad estandarizada.</span>
+          </div>
+          <p class="quote-line">"Las marcas de mierda se queden con un consumidor de mierda."</p>
+        </div>
+        <div class="finding-card">
+          <div class="finding-top">
+            <span class="badge-who" style="background:#EEEDFE;color:#3C3489;">Jerónimo</span>
+            <span class="finding-text">El control de pesticidas y el cumplimiento normativo son diferenciadores reales que nadie comunica. Son activos de calidad dormidos.</span>
+          </div>
+          <p class="quote-line">"El control de pesticidas, nadie lo comunica. Restaurantes quieren poner el logo por delante."</p>
+          <span class="tension-tag" style="background:#EAF3DE;color:#3B6D11;">↑ Oportunidad latente</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Sección 2 -->
+  <p class="section-label">Sección 2 — Síntesis estratégica</p>
+  <h2 class="section-title">Pain points y oportunidades</h2>
+  <p class="section-sub">Extraídos de los 6 clusters. Los pain points son brechas actuales; las oportunidades son palancas accionables para el Strategic MVP.</p>
+
+  <div class="po-grid">
+    <div>
+      <p class="po-column-title" style="color:#A32D2D;">✕ Pain points</p>
+
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Negocio</span>
+        <p class="po-text">Sin consenso directivo sobre dónde jugar. B2B vs. Retail no es una decisión tomada — es una tensión activa que paraliza la inversión y la estrategia.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Operaciones</span>
+        <p class="po-text">La promesa de "siempre disponible" se rompe 3 meses al año. El quiebre de stock y las sobre-ventas generan fricciones con clientes clave en el momento de mayor demanda.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Operaciones</span>
+        <p class="po-text">Cadena de frío vulnerable en el último tramo. El daño reputacional (bloques de hielo en góndola) lo absorbe la marca aunque la falla sea del retailer.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Cultura</span>
+        <p class="po-text">Equipo calibrado para eficiencia industrial, no para construir marca. No hay talento de retail/marketing ni proceso de innovación. El cambio estratégico choca con la cultura existente.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Marca</span>
+        <p class="po-text">RRSS apagadas en el momento en que el consumidor busca validación. La góndola es el primer encuentro real con la marca para muchos compradores, sin soporte digital.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #E24B4A;">
+        <span class="po-tag" style="background:#FCEBEB;color:#791F1F;">Precio</span>
+        <p class="po-text">El precio premium (S/15.99) no tiene narrativa que lo sostenga. Subió por necesidad operativa, no por construcción de valor percibido. El consumidor no tiene razón articulada para pagarlo.</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="po-column-title" style="color:#0F6E56;">✓ Oportunidades</p>
+
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Marca</span>
+        <p class="po-text">Activar la historia de origen como narrativa de marca. "El hambre y la necesidad" de Pamela y Jerónimo es autenticidad real — un diferencial que ninguna marca de retail puede fabricar.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Comunicación</span>
+        <p class="po-text">Educar sobre la pulpa y el IQF en canales digitales. Nadie ha explicado qué es el congelado de calidad en Perú. El primero que lo haga se adueña del territorio.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Diferenciación</span>
+        <p class="po-text">Comunicar el control de pesticidas y el cumplimiento normativo como pilares de calidad. Es un activo real y verificable que el mercado desconoce — es "sinceridad radical" en acción.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Portafolio</span>
+        <p class="po-text">Expandir momentos de consumo más allá del desayuno. Almuerzo y tarde son territorios sin bandera — mezclas funcionales, aguas o jugos podrían anclar el Frutero en otros rituales del día.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Operaciones</span>
+        <p class="po-text">La maquila como habilitador estratégico, no como riesgo. Tercerizar IQF libera capacidad para construir marca y garantizar abastecimiento — si se hace con estándares de calidad propios.</p>
+      </div>
+      <div class="po-item" style="border-left: 3px solid #1D9E75;">
+        <span class="po-tag" style="background:#E1F5EE;color:#085041;">Canal</span>
+        <p class="po-text">Consolidar la posición en góndola junto a fruta fresca — la estrategia de Pamela ya funciona. Formalizar este posicionamiento físico como parte de la arquitectura de marca en punto de venta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>El Frutero · Consultoría de Estrategia de Marca · Fase 3 — Inmersión Interna</span>
+    <span>Debriefing de entrevistas senior staff · Confidencial</span>
+  </div>
+
+</div>
+</body>
+</html>
